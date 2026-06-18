@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfólio Comercial Analytics & IA — BRQ</title>
+<style>
+  :root {
+    --sp-blue: #185FA5;
+    --sp-blue-dark: #0C447C;
+    --sp-bg: #FAF9F8;
+    --sp-text: #242424;
+    --sp-text-secondary: #616161;
+    --sp-border: #E1DFDD;
+    --sp-hover: #F3F2F1;
+
+    --c-strategy: #460E78;
+    --c-strategy-bg: #F3E9FB;
+    --c-engineering: #1B3966;
+    --c-engineering-bg: #E8EDF5;
+    --c-analytics: #1DA669;
+    --c-analytics-bg: #E5F7EF;
+    --c-governance: #EE7C38;
+    --c-governance-bg: #FDEEE3;
+    --c-hyper: #355F9E;
+    --c-hyper-bg: #EAF0F9;
+    --c-ai: #1F0339;
+    --c-ai-bg: #EBE4F0;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    background: var(--sp-bg);
+    color: var(--sp-text);
+  }
+
+  .sp-suite-bar {
+    height: 40px; background: #FFFFFF; border-bottom: 1px solid var(--sp-border);
+    display: flex; align-items: center; padding: 0 12px; gap: 14px;
+    font-size: 13px; color: var(--sp-text-secondary);
+  }
+  .sp-suite-bar .grid-icon {
+    width: 20px; height: 20px; display: grid;
+    grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr 1fr; gap: 1.5px;
+  }
+  .sp-suite-bar .grid-icon span { background: var(--sp-text-secondary); border-radius: 1px; }
+  .sp-suite-bar .sp-logo-text { color: #036C70; font-weight: 600; font-size: 14px; }
+  .sp-suite-bar .spacer { flex: 1; }
+  .sp-suite-bar .icon-btn {
+    width: 28px; height: 28px; border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--sp-text-secondary); font-size: 15px; cursor: pointer;
+  }
+  .sp-suite-bar .icon-btn:hover { background: var(--sp-hover); }
+  .sp-suite-bar .avatar {
+    width: 26px; height: 26px; border-radius: 50%; background: #6B4FA0; color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600; margin-left: 4px;
+  }
+
+  .sp-site-header { background: #FFFFFF; border-bottom: 1px solid var(--sp-border); padding: 14px 28px 0 28px; }
+  .sp-site-header-top { display: flex; align-items: center; gap: 14px; padding-bottom: 10px; }
+  .sp-site-icon {
+    width: 36px; height: 36px; border-radius: 4px; background: var(--c-strategy);
+    color: white; font-weight: 700; font-size: 15px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .sp-site-title-block { line-height: 1.25; }
+  .sp-site-title { font-size: 19px; font-weight: 600; color: var(--sp-text); }
+  .sp-site-breadcrumb { font-size: 12px; color: var(--sp-text-secondary); }
+  .sp-site-header-top .spacer { flex: 1; }
+  .sp-follow-btn {
+    border: 1px solid var(--sp-border); background: white; border-radius: 4px;
+    padding: 6px 14px; font-size: 13px; color: var(--sp-text); cursor: pointer;
+    display:flex; align-items:center; gap:6px;
+  }
+  .sp-follow-btn:hover { background: var(--sp-hover); }
+  .sp-nav-tabs { display: flex; gap: 28px; font-size: 14px; color: var(--sp-text-secondary); }
+  .sp-nav-tabs .tab { padding: 9px 2px 11px 2px; cursor: pointer; border-bottom: 2px solid transparent; }
+  .sp-nav-tabs .tab.active { color: var(--sp-text); font-weight: 600; border-bottom-color: var(--sp-blue); }
+
+  .sp-page { max-width: 1180px; margin: 0 auto; padding: 28px 28px 80px 28px; }
+
+  .updated-banner {
+    display: flex; align-items: center; gap: 8px; background: #F0F6FB;
+    border: 1px solid #CFE3F2; border-radius: 4px; padding: 9px 14px;
+    font-size: 13px; color: var(--sp-blue-dark); margin-bottom: 22px;
+  }
+  .updated-banner .dot { width: 7px; height: 7px; border-radius: 50%; background: #1DA669; }
+
+  .hero-banner {
+    background: linear-gradient(135deg, #1A0C2E 0%, #2D1450 100%);
+    border-radius: 6px; padding: 38px 42px; color: white; margin-bottom: 30px;
+    position: relative; overflow: hidden;
+  }
+  .hero-banner .eyebrow {
+    font-size: 12px; letter-spacing: 1.2px; color: #C9A8EE; font-weight: 600;
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  .hero-banner h1 { font-size: 30px; font-weight: 600; margin: 0 0 10px 0; max-width: 600px; }
+  .hero-banner p { font-size: 14.5px; color: #D9CDEB; max-width: 560px; margin: 0; line-height: 1.55; }
+  .hero-banner .tagline { position: absolute; right: 42px; bottom: 30px; font-size: 13px; color: #8A6FB0; font-style: italic; }
+
+  .section-heading { font-size: 18px; font-weight: 600; margin: 36px 0 4px 0; color: var(--sp-text); }
+  .section-sub { font-size: 13px; color: var(--sp-text-secondary); margin-bottom: 16px; }
+
+  .offer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .offer-card {
+    background: white; border: 1px solid var(--sp-border); border-radius: 6px;
+    overflow: hidden; cursor: pointer; transition: box-shadow 0.15s, transform 0.1s;
+    display: flex; flex-direction: column; text-decoration: none;
+  }
+  .offer-card:hover { box-shadow: 0 4px 14px rgba(0,0,0,0.1); transform: translateY(-1px); }
+  .offer-card .bar { height: 6px; }
+  .offer-card .body { padding: 16px 18px 18px 18px; flex: 1; display:flex; flex-direction:column; }
+  .offer-card .tag {
+    display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.5px;
+    padding: 3px 9px; border-radius: 3px; margin-bottom: 10px; width: fit-content;
+  }
+  .offer-card .name { font-size: 16.5px; font-weight: 600; margin-bottom: 8px; line-height: 1.3; color: var(--sp-text); }
+  .offer-card .desc { font-size: 12.5px; color: var(--sp-text-secondary); line-height: 1.5; flex: 1; }
+  .offer-card .footer-row {
+    display: flex; justify-content: space-between; align-items: center; margin-top: 14px;
+    padding-top: 12px; border-top: 1px solid var(--sp-border); font-size: 11.5px; color: var(--sp-text-secondary);
+  }
+  .offer-card .footer-row .link { font-weight: 600; }
+
+  .bg-strategy { background: var(--c-strategy); } .tag-strategy { background: var(--c-strategy-bg); color: var(--c-strategy); } .link-strategy { color: var(--c-strategy); }
+  .bg-engineering { background: var(--c-engineering); } .tag-engineering { background: var(--c-engineering-bg); color: var(--c-engineering); } .link-engineering { color: var(--c-engineering); }
+  .bg-analytics { background: var(--c-analytics); } .tag-analytics { background: var(--c-analytics-bg); color: var(--c-analytics); } .link-analytics { color: var(--c-analytics); }
+  .bg-governance { background: var(--c-governance); } .tag-governance { background: var(--c-governance-bg); color: var(--c-governance); } .link-governance { color: var(--c-governance); }
+  .bg-hyper { background: var(--c-hyper); } .tag-hyper { background: var(--c-hyper-bg); color: var(--c-hyper); } .link-hyper { color: var(--c-hyper); }
+  .bg-ai { background: var(--c-ai); } .tag-ai { background: var(--c-ai-bg); color: var(--c-ai); } .link-ai { color: var(--c-ai); }
+
+  .lower-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; margin-top: 8px; }
+  .panel { background: white; border: 1px solid var(--sp-border); border-radius: 6px; padding: 18px 20px; }
+  .panel h3 { font-size: 14.5px; font-weight: 600; margin: 0 0 14px 0; display: flex; align-items: center; justify-content: space-between; }
+  .panel h3 .see-all { font-size: 12px; color: var(--sp-blue); font-weight: 500; cursor: pointer; }
+
+  .activity-row { display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; border-bottom: 1px solid #F3F2F1; font-size: 13px; }
+  .activity-row:last-child { border-bottom: none; }
+  .activity-icon {
+    width: 28px; height: 28px; border-radius: 4px; display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: white; font-weight: 700; flex-shrink: 0;
+  }
+  .activity-text .who { font-weight: 600; }
+  .activity-text .meta { color: var(--sp-text-secondary); font-size: 11.5px; margin-top: 1px; }
+
+  .quicklinks { display: flex; flex-direction: column; gap: 8px; }
+  .quicklink {
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+    border: 1px solid var(--sp-border); border-radius: 4px; font-size: 13px; cursor: pointer;
+  }
+  .quicklink:hover { background: var(--sp-hover); }
+  .quicklink .ico { font-size: 16px; }
+
+  .crumb-back { font-size: 13px; color: var(--sp-blue); display: flex; align-items: center; gap: 6px; cursor: pointer; margin-bottom: 14px; font-weight: 500; }
+
+  .detail-header { border-radius: 6px; padding: 30px 36px; color: white; margin-bottom: 0; }
+  .detail-header .eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; opacity: 0.85; margin-bottom: 8px; }
+  .detail-header h1 { font-size: 27px; font-weight: 600; margin: 0 0 14px 0; }
+  .detail-header .meta-row { display: flex; gap: 26px; font-size: 12.5px; opacity: 0.92; flex-wrap: wrap; }
+  .detail-header .meta-row b { display:block; font-size: 14px; margin-top: 2px;}
+
+  .quote-block {
+    background: white; border-left: 4px solid; border-radius: 0 6px 6px 0; padding: 16px 22px; margin: 22px 0;
+    font-size: 14px; font-style: italic; color: var(--sp-text-secondary);
+    border-top: 1px solid var(--sp-border); border-right: 1px solid var(--sp-border); border-bottom: 1px solid var(--sp-border);
+  }
+  .quote-block .src { font-style: normal; font-size: 12px; color: var(--sp-text-secondary); margin-top: 6px; font-weight: 600;}
+
+  .detail-section { background: white; border: 1px solid var(--sp-border); border-radius: 6px; padding: 22px 26px; margin-bottom: 18px; }
+  .detail-section h2 { font-size: 16px; font-weight: 600; margin: 0 0 14px 0; display: flex; align-items: center; gap: 8px; }
+  .detail-section .num-badge { width: 22px; height: 22px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: white; }
+  .detail-section p { font-size: 13.5px; line-height: 1.6; color: var(--sp-text); margin: 0; }
+
+  .gain-list { display: flex; flex-direction: column; gap: 14px; }
+  .gain-item { display: flex; gap: 12px; }
+  .gain-item .check { width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 11px; flex-shrink: 0; margin-top: 1px; }
+  .gain-item .title { font-weight: 600; font-size: 13.5px; margin-bottom: 2px; }
+  .gain-item .sub { font-size: 12.5px; color: var(--sp-text-secondary); line-height: 1.5; }
+
+  .persona-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .persona-card { background: var(--sp-bg); border-radius: 6px; padding: 14px 16px; }
+  .persona-card .role { font-weight: 600; font-size: 13px; margin-bottom: 6px; }
+  .persona-card .pain { font-size: 12px; color: var(--sp-text-secondary); line-height: 1.5; }
+
+  .trigger-list { list-style: none; padding: 0; margin: 0; counter-reset: trig; }
+  .trigger-list li { counter-increment: trig; padding: 10px 0 10px 34px; position: relative; font-size: 13.5px; border-bottom: 1px solid #F3F2F1; }
+  .trigger-list li:last-child { border-bottom: none; }
+  .trigger-list li::before {
+    content: counter(trig); position: absolute; left: 0; top: 9px; width: 22px; height: 22px; border-radius: 50%;
+    color: white; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+  }
+
+  .accordion-item { border-bottom: 1px solid var(--sp-border); }
+  .accordion-item:last-child { border-bottom: none; }
+  .accordion-head { padding: 13px 0; font-size: 13.5px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+  .accordion-head .chev { font-size: 11px; color: var(--sp-text-secondary); transition: transform 0.15s; }
+  .accordion-body { font-size: 12.5px; color: var(--sp-text-secondary); line-height: 1.6; padding-bottom: 13px; display: none; }
+  .accordion-item.open .accordion-body { display: block; }
+  .accordion-item.open .chev { transform: rotate(180deg); }
+
+  .invest-box { border-radius: 6px; padding: 20px 26px; display: flex; justify-content: space-between; align-items: center; color: white; margin-bottom: 18px; flex-wrap: wrap; gap: 16px; }
+  .invest-box .col { font-size: 12px; opacity: 0.85; }
+  .invest-box .col b { display: block; font-size: 15.5px; margin-top: 3px; opacity: 1; }
+  .invest-box .cta-btn { background: white; border-radius: 4px; padding: 9px 18px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+
+  .related-cases { display: flex; gap: 12px; flex-wrap: wrap; }
+  .case-chip { border: 1px solid var(--sp-border); border-radius: 4px; padding: 8px 14px; font-size: 12.5px; display: flex; align-items: center; gap: 8px; }
+  .case-chip .sector { color: var(--sp-text-secondary); font-size: 11px; }
+
+  .download-row { display: flex; gap: 10px; margin-top: 6px; flex-wrap: wrap; }
+  .download-row .dl-btn {
+    border: 1px solid var(--sp-border); background: white; border-radius: 4px; padding: 9px 16px;
+    font-size: 12.5px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 7px;
+  }
+  .download-row .dl-btn:hover { background: var(--sp-hover); }
+
+  #home-page, #detail-page { display: none; }
+  #home-page.active, #detail-page.active { display: block; }
+
+  @media (max-width: 900px) {
+    .offer-grid { grid-template-columns: 1fr; }
+    .lower-grid { grid-template-columns: 1fr; }
+    .persona-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sp-suite-bar">
+  <div class="grid-icon"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <span class="sp-logo-text">SharePoint</span>
+  <div class="spacer"></div>
+  <div class="icon-btn">&#128276;</div>
+  <div class="icon-btn">&#9881;</div>
+  <div class="avatar">RM</div>
+</div>
+
+<div id="home-page" class="active">
+  <div class="sp-site-header">
+    <div class="sp-site-header-top">
+      <div class="sp-site-icon">DA</div>
+      <div class="sp-site-title-block">
+        <div class="sp-site-title">Estúdio Data &amp; Analytics</div>
+        <div class="sp-site-breadcrumb">BRQ Digital Solutions &rsaquo; Estúdios &rsaquo; Data &amp; Analytics &rsaquo; Portfólio Comercial</div>
+      </div>
+      <div class="spacer"></div>
+      <div class="sp-follow-btn">&#9734; Seguir</div>
+    </div>
+    <div class="sp-nav-tabs">
+      <div class="tab">Início do Estúdio</div>
+      <div class="tab active">Portfólio Comercial Analytics &amp; IA</div>
+      <div class="tab">Projetos</div>
+      <div class="tab">Pessoas</div>
+    </div>
+  </div>
+
+  <div class="sp-page">
+    <div class="updated-banner">
+      <div class="dot"></div>
+      Conteúdo sincronizado com a planilha mestre em <b>12/06/2026</b> — fonte oficial: Portfolio_Analytics_IA_BRQ_v5.xlsx
+    </div>
+
+    <div class="hero-banner">
+      <div class="eyebrow">Portfólio Comercial · Uso Interno</div>
+      <h1>Ofertas de Analytics &amp; IA</h1>
+      <p>Tudo que o time comercial e os consultores do estúdio precisam para posicionar, apresentar e vender as 6 ofertas — pitch, perguntas-gatilho, objeções, cases e investimento de referência.</p>
+      <div class="tagline">Building what matters</div>
+    </div>
+
+    <div class="section-heading">Nossas 6 ofertas</div>
+    <div class="section-sub">Clique em uma oferta para ver o guia comercial completo</div>
+
+    <div class="offer-grid" id="offer-grid"></div>
+
+    <div class="lower-grid">
+      <div class="panel">
+        <h3>Atualizado recentemente <span class="see-all">Ver tudo</span></h3>
+        <div class="activity-row">
+          <div class="activity-icon" style="background:var(--c-ai)">RM</div>
+          <div class="activity-text">
+            <div class="who">Ronald Marchini</div>
+            <div>adicionou 3 cases à oferta <b>AI Governance &amp; Trust</b> (Hyundai Financiamentos)</div>
+            <div class="meta">Há 2 dias · Lista Cases &amp; Referências</div>
+          </div>
+        </div>
+        <div class="activity-row">
+          <div class="activity-icon" style="background:var(--c-analytics)">RM</div>
+          <div class="activity-text">
+            <div class="who">Ronald Marchini</div>
+            <div>atualizou referências de cliente em <b>Analytics &amp; Decision Intelligence</b> (Nissan, Banco Yamaha)</div>
+            <div class="meta">Há 2 dias · Lista Ofertas</div>
+          </div>
+        </div>
+        <div class="activity-row">
+          <div class="activity-icon" style="background:var(--c-strategy)">RM</div>
+          <div class="activity-text">
+            <div class="who">Ronald Marchini</div>
+            <div>publicou a página da oferta <b>Data &amp; AI Strategy</b></div>
+            <div class="meta">Há 5 dias</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Acesso rápido</h3>
+        <div class="quicklinks">
+          <div class="quicklink"><span class="ico">&#128202;</span> Planilha mestre (Excel)</div>
+          <div class="quicklink"><span class="ico">&#128196;</span> Guia Comercial completo (PDF)</div>
+          <div class="quicklink"><span class="ico">&#128193;</span> Books de cases originais</div>
+          <div class="quicklink"><span class="ico">&#128203;</span> Lista de Cases &amp; Referências</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="detail-page">
+  <div class="sp-site-header">
+    <div class="sp-site-header-top">
+      <div class="sp-site-icon">DA</div>
+      <div class="sp-site-title-block">
+        <div class="sp-site-title">Estúdio Data &amp; Analytics</div>
+        <div class="sp-site-breadcrumb" id="breadcrumb-offer">BRQ Digital Solutions &rsaquo; Estúdios &rsaquo; Data &amp; Analytics &rsaquo; Portfólio Comercial</div>
+      </div>
+      <div class="spacer"></div>
+      <div class="sp-follow-btn">&#9734; Seguir</div>
+    </div>
+    <div class="sp-nav-tabs">
+      <div class="tab">Início do Estúdio</div>
+      <div class="tab active">Portfólio Comercial Analytics &amp; IA</div>
+      <div class="tab">Projetos</div>
+      <div class="tab">Pessoas</div>
+    </div>
+  </div>
+  <div class="sp-page" id="detail-content"></div>
+</div>
+
+<script>
+var OFFERS = {
+  strategy: {
+    num: "01", colorKey: "strategy", colorHex: "#460E78", colorHexDark: "#2D0A52",
+    tag: "ESTRATÉGIA", eyebrow: "01 · Estratégia & Diagnóstico",
+    name: "Data & AI Strategy",
+    desc: "Assessment de maturidade, diagnóstico de governança e roadmap estratégico para estruturar dados e IA em escala.",
+    invest: "R$ 80k – R$ 250k", prazo: "4–6 semanas", status: "Existente",
+    nextStep: "Sessão de diagnóstico de 1h, sem custo",
+    quote: "Empresas que sabem onde estão em maturidade de dados chegam à IA 3× mais rápido — e gastam 60% menos corrigindo erros de direção.",
+    quoteSrc: "IDC / Gartner, 2024",
+    problem: "CDO, CIO ou CEO está sendo pressionado por IA, mas a empresa não tem clareza de arquitetura, governança ausente e iniciativas isoladas que não escalam. Cada projeto vira um piloto esquecido. O board cobra resultado, mas ninguém sabe por onde começar de verdade.",
+    gains: [
+      ["Você descobre onde está de verdade — sem achismo", "Diagnóstico AS-IS com comparativo de mercado. O cliente para de tomar decisão de arquitetura baseada em suposição interna."],
+      ["Você tem uma direção clara antes de gastar R$ 1", "Arquitetura TO-BE orientada ao que o negócio precisa entregar — não ao que o time de TI prefere implementar."],
+      ["Você sabe quanto vai custar e em quanto tempo", "Roadmap faseado 12–24 meses com estimativa de investimento por fase, quick wins identificados e critério de priorização por ROI."],
+      ["Você tem argumento para aprovar budget no comitê", "Documento executivo com benchmarks do setor e projeção de retorno — o CDO usa para aprovar verba sem precisar improvisar."],
+      ["Você evita investir no lugar errado", "O assessment custa uma fração de qualquer projeto mal direcionado. Valida a direção antes do compromisso financeiro grande."]
+    ],
+    personas: [
+      ["CDO / CIO / CTO", "Pressão do board por IA sem clareza de onde começar — e sem argumento técnico para aprovar o que precisa."],
+      ["CEO / Comitê Executivo", "Verba investida em dados sem retorno visível. Precisam de roadmap com ROI para justificar ao conselho."],
+      ["Head de Dados / Arquitetura", "Times em silos, arquitetura legada — e cobrança crescente para entregar mais com menos estrutura."]
+    ],
+    triggers: [
+      "Qual % das iniciativas de dados dos últimos 12 meses entregou resultado mensurável para o negócio?",
+      "Se o board pedisse o diagnóstico de maturidade de dados hoje, você teria isso em mãos?",
+      "Quando foi a última vez que alguém de fora mapeou os gaps reais da sua arquitetura?",
+      "O board cobra IA — você sabe exatamente o que precisa estruturar antes de começar?"
+    ],
+    objections: [
+      ["\u201cJá temos time interno de dados.\u201d", "Time interno faz operação. Assessment externo traz visão de mercado e isenção que nenhum time consegue ter sobre si mesmo. São complementares, não concorrentes."],
+      ["\u201cNão temos budget agora.\u201d", "O assessment custa uma fração de qualquer projeto mal direcionado. Investir R$100k para não gastar R$2mi no lugar errado é a melhor decisão de custo disponível."]
+    ],
+    cases: [["Banco Master","Financeiro"],["Santander","Financeiro"],["Bullla","Fintech"],["Itaú","Financeiro"],["Tokio Marine","Seguros"],["Subsea7","Energia"]]
+  },
+
+  engineering: {
+    num: "02", colorKey: "engineering", colorHex: "#1B3966", colorHexDark: "#0E2240",
+    tag: "PLATAFORMA", eyebrow: "02 · Plataforma & Engenharia de Dados",
+    name: "Data Modern Engineering & AI Platforms",
+    desc: "Modernização de arquiteturas de dados e plataformas cloud com squads de engenharia contínua.",
+    invest: "R$ 300k – R$ 1,5mi", prazo: "3–8 meses + squad recorrente", status: "Existente",
+    nextStep: "Diagnóstico de arquitetura de 2h, sem custo",
+    quote: "Dados lentos são a principal razão pela qual projetos de IA não chegam à produção. Não é falta de modelo — é falta de infraestrutura para sustentá-los.",
+    quoteSrc: "Forrester, 2024",
+    problem: "A empresa tem iniciativas de analytics e IA aprovadas, mas a arquitetura não suporta. Pipelines frágeis, dados chegando com horas de atraso, qualidade inconsistente. O time de dados passa mais tempo consertando do que entregando. Toda nova iniciativa começa do zero.",
+    gains: [
+      ["Você sabe o que está travando — e na ordem certa para resolver", "Mapeamento técnico AS-IS com diagnóstico dos gargalos críticos, o que está em risco e qual é a sequência certa de intervenção."],
+      ["Você tem uma arquitetura moderna que não vai precisar trocar em 3 anos", "Design TO-BE com Databricks, AWS, Azure ou GCP — baseado no negócio e no setor, não na preferência de fornecedor."],
+      ["Você para de pagar para consertar o que deveria funcionar", "Pipelines bronze/silver/gold com qualidade garantida. O time de analytics e IA para de receber dado ruim e perder tempo com limpeza."],
+      ["Você executa com quem já fez antes — não com quem está aprendendo", "Engenheiros multi plataformas certificados no Brasil. Nenhum projeto vira laboratório de capacitação do fornecedor."],
+      ["Você não fica sozinho depois da entrega", "Squad de operação contínua pós-implantação. A arquitetura evolui junto com o negócio — sem recomeçar do zero a cada nova demanda."]
+    ],
+    personas: [
+      ["CIO / CTO / Arquitetura", "Arquitetura legada que bloqueia novas iniciativas e cria dívida técnica crescente sem solução à vista."],
+      ["Head de Dados / Engenharia", "Time sobrecarregado consertando pipelines — sem tempo ou energia para entregar o que o negócio realmente pede."],
+      ["CDO", "Plataforma atual impede monetização dos dados e cada novo projeto começa do zero, sempre."]
+    ],
+    triggers: [
+      "Quanto tempo leva hoje para um dado novo chegar disponível para análise depois de ser gerado?",
+      "Quantos pipelines quebram em produção por semana — e quem fica acordado consertando?",
+      "Seu time passa mais tempo construindo dados novos ou consertando o que já existe?",
+      "Qual foi o último projeto de IA aprovado que não foi para produção por problema de dado?"
+    ],
+    objections: [
+      ["\u201cVamos fazer internamente.\u201d", "Time interno faz manutenção. Modernização de arquitetura exige especialização que leva anos para construir — temos 100+ engenheiros certificados disponíveis agora."],
+      ["\u201cJá temos contrato com cloud.\u201d", "Trabalhamos em cima da cloud do cliente — AWS, Azure ou GCP. Somos parceiros das três e entregamos o que a cloud não entrega: a camada de engenharia."]
+    ],
+    cases: [["Kroll","Investigação/Segurança"],["Locaweb/Vindi","Tech/Pagamentos"],["HDI Seguros","Seguros"],["Constellation","Energia"],["B3","Financeiro"]]
+  },
+
+  analytics: {
+    num: "03", colorKey: "analytics", colorHex: "#1DA669", colorHexDark: "#0E6B43",
+    tag: "INTELIGÊNCIA", eyebrow: "03 · Insights & Inteligência de Decisão",
+    name: "Analytics & Decision Intelligence",
+    desc: "Produtos de dados, dashboards executivos, ML e IA analítica que transformam dados em decisões.",
+    invest: "R$ 150k – R$ 600k", prazo: "4–12 semanas + squad contínuo", status: "Existente",
+    nextStep: "Sessão de diagnóstico de 1h, sem custo",
+    quote: "Empresas orientadas por dados tomam decisões 5× mais rápido e têm 6% mais margem. A diferença não é tecnologia — é saber usar os dados que já existem.",
+    quoteSrc: "McKinsey, 2024",
+    problem: "Os dados existem, mas ficam em relatórios que ninguém lê, planilhas que levam horas para consolidar e análises que chegam tarde demais para mudar qualquer decisão. As áreas de negócio pedem mais do que o time de dados consegue entregar.",
+    gains: [
+      ["Você toma decisão com dado — não com sensação", "KPIs mapeados por área e entregues em dashboards que o CEO abre toda manhã. Não que ficam bonitos na demo e nunca são atualizados."],
+      ["Você sabe o que vai acontecer antes de acontecer", "Modelos preditivos de fraude, churn, crédito, ruptura de estoque — com explicabilidade para que a operação confie e use o modelo."],
+      ["Você libera o time de dados para criar, não para digitar", "Redução de 40–60% no tempo gasto em consolidação manual. A equipe para de ser suporte de planilha e começa a entregar inteligência."],
+      ["Você tem analytics como produto — não como projeto pontual", "Produtos de dados em produção com evolução contínua. O cliente não fica dependente de um único projeto que fica obsoleto em 6 meses."],
+      ["Você instala a cultura — não só a ferramenta", "Habilitação das áreas de negócio para pedir análise antes de decidir. O impacto é permanente, não dura só enquanto a consultoria está presente."]
+    ],
+    personas: [
+      ["CEO / COO / CFO", "Decisões estratégicas tomadas sem dados confiáveis ou com atraso — custo de oportunidade invisível mas real e recorrente."],
+      ["Head de Analytics / BI", "Demanda crescente das áreas sem infraestrutura para atender — time de 3 pessoas fazendo o trabalho de 10."],
+      ["Áreas de negócio (Risco, Mktg, Operações)", "Dependência de planilhas manuais para decisões que deveriam ser automáticas, auditáveis e rápidas."]
+    ],
+    triggers: [
+      "Quanto tempo leva hoje para gerar um relatório executivo consolidado do negócio?",
+      "Você toma decisões de crédito, estoque ou fraude ainda baseado em regras manuais?",
+      "Quanto custa uma decisão errada por falta de dado correto na sua operação?",
+      "Se o board pedisse uma visão de performance amanhã às 8h, em quanto tempo consegue?"
+    ],
+    objections: [
+      ["\u201cJá temos Power BI / Tableau.\u201d", "Ferramenta é o último passo. O que diferencia é a arquitetura por baixo, os modelos de dados e os KPIs bem definidos — que são o que entregamos antes de qualquer ferramenta."],
+      ["\u201cNosso time de BI já faz isso.\u201d", "BI cuida de relatórios existentes. Modelos preditivos em produção e produtos de dados exigem perfis que raramente existem num time de BI convencional."]
+    ],
+    cases: [["Itaú","Financeiro"],["Santander","Financeiro"],["Constellation","Energia"],["Nissan","Automotivo"],["Banco Yamaha","Financeiro"]]
+  },
+
+  governance: {
+    num: "04", colorKey: "governance", colorHex: "#EE7C38", colorHexDark: "#B85A22",
+    tag: "GOVERNANÇA", eyebrow: "04 · Governança de Dados e IA",
+    name: "AI Governance & Trust",
+    desc: "Governança de dados e IA, qualidade, compliance, catálogo e segurança para conformidade regulatória em escala.",
+    invest: "R$ 120k – R$ 900k", prazo: "3–7 meses + sustentação", status: "Existente",
+    nextStep: "Sessão de diagnóstico de 1h, sem custo",
+    quote: "Uma multa ANPD por incidente de dados pode chegar a R$ 50 milhões. A maioria das empresas não saberia identificar onde está o risco até aparecer na capa do jornal.",
+    quoteSrc: "ANPD / IBM Cost of Data Breach, 2024",
+    problem: "LGPD em vigor, BACEN 4.557, CMN 4.966 e Open Finance criando obrigações crescentes. Dados não catalogados, políticas de uso ausentes, modelos de IA sem explicabilidade e zero visibilidade sobre quem acessa o quê. O risco existe — a empresa não o enxerga.",
+    gains: [
+      ["Você descobre onde está o risco — antes da auditoria descobrir", "Diagnóstico dos pontos de exposição mais críticos com priorização por severidade e prazo regulatório. Sem surpresa em auditoria."],
+      ["Você sabe exatamente quais dados pessoais processa e onde estão", "Inventário completo de dados pessoais e sensíveis. Sem isso, qualquer declaração de conformidade é ficção — e o regulador sabe."],
+      ["Você tem controles que funcionam sem depender de processo manual", "Políticas de uso, retenção e consentimento implantadas nos sistemas — não só documentadas em PDF que ninguém lê."],
+      ["Você responde ao regulador sem improvisar", "Modelos de IA em produção com rastreabilidade de decisão. Para responder ao BACEN ou à ANPD com evidência, não com narrativa."],
+      ["Você não colapsa quando a consultoria sai", "Data stewards nas áreas de negócio capacitados para manter a governança. A estrutura não depende de presença externa permanente."]
+    ],
+    personas: [
+      ["CDO / DPO / Compliance", "Exposição regulatória sem inventário claro — não sabe o que não sabe, e isso é o pior cenário em auditoria real."],
+      ["CIO / Gestão de Risco", "Modelos de IA em produção sem auditabilidade — risco crescente com cada novo modelo que sobe sem governança."],
+      ["CEO / Conselho", "LGPD e BACEN: responsabilidade pessoal do executivo em caso de incidente sem controles comprovados em ata."]
+    ],
+    triggers: [
+      "Você tem um inventário completo de todos os dados pessoais que a empresa processa hoje?",
+      "Se o BACEN pedisse auditoria dos seus modelos de crédito amanhã, você estaria pronto para responder?",
+      "Quantos sistemas ainda não têm política de retenção de dados definida e implementada?",
+      "Você sabe quais áreas têm acesso a quais dados pessoais neste momento?"
+    ],
+    objections: [
+      ["\u201cCompliance já cuida disso.\u201d", "Compliance faz a parte jurídica. Governança de dados é implementação técnica — catálogo ativo, controles em sistema, automação. São disciplinas distintas e complementares."],
+      ["\u201cNão é prioridade agora.\u201d", "Auditoria e incidente não avisam quando chegam. O custo de remediação após um incidente é 10× o custo de uma implantação preventiva."]
+    ],
+    cases: [["Raia Drogasil","Farma/Varejo"],["Nívea","Bens de Consumo"],["Santander","Financeiro"],["Open Finance","Financeiro"],["Hyundai Financiamentos","Financeiro"]]
+  },
+
+  hyper: {
+    num: "05", colorKey: "hyper", colorHex: "#355F9E", colorHexDark: "#1F3D68",
+    tag: "EXPERIÊNCIA", eyebrow: "05 · Experiência & Personalização Data-Driven",
+    name: "Hyperpersonalization",
+    desc: "Customer intelligence, segmentação avançada, CDP e jornadas inteligentes orientadas por IA.",
+    invest: "R$ 500k – R$ 1,9mi", prazo: "6–12 semanas + evolução contínua", status: "Existente",
+    nextStep: "Workshop de mapeamento de jornada e segmentação de 2h, sem custo",
+    quote: "71% dos consumidores esperam personalização. Empresas que entregam crescem 40% mais rápido. As que não entregam perdem cliente para quem entrega.",
+    quoteSrc: "McKinsey / Salesforce, 2024",
+    problem: "Campanhas genéricas, queda de conversão, churn crescendo. O cliente tem dados de comportamento mas não usa. Marketing dispara para a base inteira sem segmentação real. CAC sobe, NPS cai e a concorrência já faz personalização em tempo real.",
+    gains: [
+      ["Você para de tratar todos os clientes como se fossem iguais", "Segmentação comportamental avançada — o cliente é tratado pelo que faz, não só pelo que é. Propensão por produto, risco de churn por segmento."],
+      ["Você sabe quanto cada segmento vale antes de investir em campanha", "Modelos de LTV por cluster e propensão à compra — você deixa de gastar igual com quem vai comprar e quem vai cancelar."],
+      ["Você entrega a oferta certa na hora certa no canal certo", "Orquestração em tempo real via Salesforce, AWS Personalize ou Adobe — integrado ao que já existe, sem começar do zero."],
+      ["Você reduz CAC e churn com ROI medido antes e depois", "10–20% de redução de CAC, 15–25% menos churn — com métricas configuradas antes para o cliente ver o antes e o depois sem dúvida."],
+      ["Você usa os dados que já tem — não precisa esperar mais dados", "Começamos mapeando o que existe e identificando os quick wins. Na maioria dos casos há muito mais dado utilizável do que o time imagina."]
+    ],
+    personas: [
+      ["CMO / Head de CX / Digital", "Campanhas sem segmentação real, CAC crescendo e pressão para mostrar ROI de marketing com menos budget."],
+      ["CDO / Head de Dados", "Dados de comportamento existem mas não chegam ao marketing de forma utilizável para personalização."],
+      ["CEO / CCO", "Perda de clientes para concorrentes que oferecem experiência mais relevante em cada interação."]
+    ],
+    triggers: [
+      "Você consegue segmentar clientes por comportamento real ou só por perfil demográfico?",
+      "Em quanto tempo você muda uma campanha quando os dados mostram que não está funcionando?",
+      "Qual é seu CAC atual — e você consegue explicar por que está nesse patamar?",
+      "Quanto do seu churn seria evitável se você identificasse o sinal de saída 30 dias antes?"
+    ],
+    objections: [
+      ["\u201cJá temos CRM e ferramenta de marketing.\u201d", "Ferramenta de marketing envia. Personalização real é o que você coloca dentro dela — modelos de propensão, segmentação comportamental. Isso é o que entregamos."],
+      ["\u201cNão temos dados suficientes.\u201d", "A maioria que diz isso tem mais dados do que usa. Começamos mapeando o que existe — geralmente há muito mais do que parece antes de olhar de fora."]
+    ],
+    cases: [["Banco Carrefour","Financeiro/Varejo"],["Hypera","Farma/Varejo"],["Raia Drogasil","Farma/Varejo"],["B3","Financeiro"],["Vitru","Educação"]]
+  },
+
+  ai: {
+    num: "06", colorKey: "ai", colorHex: "#1F0339", colorHexDark: "#120020",
+    tag: "IA & AGENTES", eyebrow: "06 · IA Generativa & Agentes Autônomos",
+    name: "AI & Agentes | Da estratégia à operação",
+    desc: "IA Generativa e agentes autônomos — da estratégia ao MLOps e governança do ciclo de vida.",
+    invest: "R$ 400k – R$ 1,8mi", prazo: "6–12 semanas + evolução contínua", status: "Nova – Em estruturação",
+    nextStep: "AI Readiness Assessment de 2h, sem custo",
+    quote: "20% da receita das maiores consultorias já vem de IA. Empresas sem estratégia de IA estruturada perderão competitividade antes de 2026.",
+    quoteSrc: "BCG / McKinsey, 2024",
+    problem: "O board está cobrando IA. A empresa fez pilotos — mas nenhum foi para produção. Ou pior: modelos foram para produção sem monitoramento, sem governança de ciclo de vida e sem explicabilidade. O problema raramente é falta de interesse — é falta de fundação para sustentar IA em escala.",
+    gains: [
+      ["Você para de gastar com piloto que não vai escalar", "AI Readiness Assessment: mapa de maturidade e os casos de uso com maior ROI — para o cliente investir onde vai funcionar, não onde parece mais inovador."],
+      ["Você tem agentes rodando em produção — não em demo", "Desenvolvimento com critérios de sucesso definidos antes de construir. O cliente apresenta resultado real ao board, não um protótipo."],
+      ["Você sabe quando um modelo está degradando — antes do negócio sentir", "MLOps completo com monitoramento de drift e versionamento. O modelo em produção tem SLA — não depende de alguém perceber que algo está errado."],
+      ["Você escala IA sem criar risco regulatório", "Governança de ciclo de vida com auditabilidade e explicabilidade. Para responder regulador, conselho e imprensa com evidência — não com narrativa."],
+      ["Você acessa o melhor do mercado sem ficar preso em um fornecedor", "AWS Bedrock, Azure OpenAI, Google Vertex, Databricks, Anthropic — o cliente escolhe o melhor para cada caso de uso sem lock-in de plataforma."]
+    ],
+    personas: [
+      ["CEO / Board / Head de Inovação", "Cobrança por resultados concretos com IA sem clareza de onde começar com segurança e ROI previsível."],
+      ["CIO / CTO / Head de IA", "Pilotos que não escalam, modelos em produção sem monitoramento e time sem metodologia de MLOps."],
+      ["CDO", "Fundação de dados ainda não está pronta para IA — mas a pressão para entregar não espera."]
+    ],
+    triggers: [
+      "O board cobra IA — você sabe quais são os 3 casos de uso com maior ROI para começar agora?",
+      "Você tem pilotos de IA que não foram para produção — sabe exatamente por quê não escalaram?",
+      "Seus modelos em produção são monitorados? Você saberia se um começasse a degradar hoje?",
+      "Quanto trabalho repetitivo do time poderia ser automatizado com agentes — e em quanto tempo?"
+    ],
+    objections: [
+      ["\u201cJá usamos ChatGPT / Copilot internamente.\u201d", "Ferramentas de prateleira são ponto de partida. O que entregamos é IA customizada com dados proprietários do cliente, integrada aos sistemas e com governança auditável."],
+      ["\u201cPrecisamos resolver a base de dados primeiro.\u201d", "Concordamos — por isso a Fase 1 é o assessment que define o que resolver antes. Esse é o ponto de partida, não o obstáculo para começar."]
+    ],
+    cases: [["Raia Drogasil","Farma/Varejo"],["Befly","Turismo"]]
+  }
+};
+
+var ORDER = ["strategy","engineering","analytics","governance","hyper","ai"];
+
+function renderHome() {
+  var grid = document.getElementById('offer-grid');
+  var html = '';
+  for (var i = 0; i < ORDER.length; i++) {
+    var key = ORDER[i];
+    var o = OFFERS[key];
+    html += '<a class="offer-card" href="#' + key + '">' +
+      '<div class="bar bg-' + o.colorKey + '"></div>' +
+      '<div class="body">' +
+        '<span class="tag tag-' + o.colorKey + '">' + o.tag + '</span>' +
+        '<div class="name">' + o.name + '</div>' +
+        '<div class="desc">' + o.desc + '</div>' +
+        '<div class="footer-row">' +
+          '<span>' + o.invest + '</span>' +
+          '<span class="link link-' + o.colorKey + '">Ver guia &rarr;</span>' +
+        '</div>' +
+      '</div>' +
+    '</a>';
+  }
+  grid.innerHTML = html;
+}
+
+function renderDetail(key) {
+  var o = OFFERS[key];
+  if (!o) return;
+
+  document.getElementById('breadcrumb-offer').innerHTML =
+    'BRQ Digital Solutions &rsaquo; Estúdios &rsaquo; Data &amp; Analytics &rsaquo; Portfólio Comercial &rsaquo; ' + o.name;
+
+  var gainsHtml = '';
+  for (var i = 0; i < o.gains.length; i++) {
+    gainsHtml += '<div class="gain-item">' +
+      '<div class="check" style="background:' + o.colorHex + ';">&#10003;</div>' +
+      '<div><div class="title">' + o.gains[i][0] + '</div><div class="sub">' + o.gains[i][1] + '</div></div>' +
+    '</div>';
+  }
+
+  var personasHtml = '';
+  for (var i = 0; i < o.personas.length; i++) {
+    personasHtml += '<div class="persona-card"><div class="role">' + o.personas[i][0] + '</div><div class="pain">' + o.personas[i][1] + '</div></div>';
+  }
+
+  var triggersHtml = '';
+  for (var i = 0; i < o.triggers.length; i++) {
+    triggersHtml += '<li>\u201c' + o.triggers[i] + '\u201d</li>';
+  }
+
+  var objectionsHtml = '';
+  for (var i = 0; i < o.objections.length; i++) {
+    var openClass = i === 0 ? ' open' : '';
+    objectionsHtml += '<div class="accordion-item' + openClass + '" onclick="this.classList.toggle(\'open\')">' +
+      '<div class="accordion-head">' + o.objections[i][0] + ' <span class="chev">&#9662;</span></div>' +
+      '<div class="accordion-body">' + o.objections[i][1] + '</div>' +
+    '</div>';
+  }
+
+  var casesHtml = '';
+  for (var i = 0; i < o.cases.length; i++) {
+    casesHtml += '<div class="case-chip">' + o.cases[i][0] + ' <span class="sector">&middot; ' + o.cases[i][1] + '</span></div>';
+  }
+
+  document.getElementById('detail-content').innerHTML =
+    '<div class="crumb-back" onclick="location.hash=\'\'">&larr; Voltar para Portfólio Comercial</div>' +
+
+    '<div class="detail-header" style="background: linear-gradient(135deg, ' + o.colorHex + ' 0%, ' + o.colorHexDark + ' 100%);">' +
+      '<div class="eyebrow">' + o.eyebrow + '</div>' +
+      '<h1>' + o.name + '</h1>' +
+      '<div class="meta-row">' +
+        '<div>Investimento típico<b>' + o.invest + '</b></div>' +
+        '<div>Prazo<b>' + o.prazo + '</b></div>' +
+        '<div>Status<b>' + o.status + '</b></div>' +
+        '<div>Próximo passo<b>' + o.nextStep + '</b></div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="quote-block" style="border-left-color:' + o.colorHex + ';">' +
+      '\u201c' + o.quote + '\u201d' +
+      '<div class="src">&mdash; ' + o.quoteSrc + '</div>' +
+    '</div>' +
+
+    '<div class="detail-section">' +
+      '<h2><span class="num-badge" style="background:' + o.colorHex + ';">!</span>O problema</h2>' +
+      '<p>' + o.problem + '</p>' +
+    '</div>' +
+
+    '<div class="detail-section">' +
+      '<h2><span class="num-badge" style="background:' + o.colorHex + ';">&#10003;</span>O que o cliente ganha</h2>' +
+      '<div class="gain-list">' + gainsHtml + '</div>' +
+    '</div>' +
+
+    '<div class="detail-section">' +
+      '<h2><span class="num-badge" style="background:' + o.colorHex + ';">&#9719;</span>Quem sente essa dor</h2>' +
+      '<div class="persona-grid">' + personasHtml + '</div>' +
+    '</div>' +
+
+    '<div class="detail-section">' +
+      '<h2><span class="num-badge" style="background:' + o.colorHex + ';">?</span>Perguntas-gatilho</h2>' +
+      '<ul class="trigger-list" id="trigger-list-el">' + triggersHtml + '</ul>' +
+    '</div>' +
+
+    '<div class="detail-section">' +
+      '<h2><span class="num-badge" style="background:' + o.colorHex + ';">&#9888;</span>Objeções frequentes</h2>' +
+      objectionsHtml +
+    '</div>' +
+
+    '<div class="invest-box" style="background: linear-gradient(135deg, ' + o.colorHex + ' 0%, ' + o.colorHexDark + ' 100%);">' +
+      '<div class="col">Investimento típico<b>' + o.invest + '</b></div>' +
+      '<div class="col">Prazo<b>' + o.prazo + '</b></div>' +
+      '<div class="col">Próximo passo<b>' + o.nextStep + '</b></div>' +
+      '<div class="cta-btn" style="color:' + o.colorHex + ';">Agendar diagnóstico &rarr;</div>' +
+    '</div>' +
+
+    '<div class="detail-section">' +
+      '<h2>Cases relacionados</h2>' +
+      '<div class="related-cases">' + casesHtml + '</div>' +
+      '<div class="download-row">' +
+        '<div class="dl-btn">&#128202; Ver na Lista de Ofertas</div>' +
+        '<div class="dl-btn">&#128196; Baixar Guia Comercial (PPTX)</div>' +
+      '</div>' +
+    '</div>';
+
+  var styleTag = document.createElement('style');
+  styleTag.textContent = '.trigger-list li::before { background: ' + o.colorHex + ' !important; }';
+  document.getElementById('detail-content').appendChild(styleTag);
+}
+
+function route() {
+  var hash = location.hash.replace('#', '');
+  var home = document.getElementById('home-page');
+  var detail = document.getElementById('detail-page');
+
+  if (hash && OFFERS[hash]) {
+    home.classList.remove('active');
+    detail.classList.add('active');
+    renderDetail(hash);
+    window.scrollTo(0, 0);
+  } else {
+    detail.classList.remove('active');
+    home.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+}
+
+window.addEventListener('hashchange', route);
+renderHome();
+route();
+</script>
+
+</body>
+</html>
